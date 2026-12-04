@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — chart the Veridian Reach</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Starfall Survey: fly the survey skiff Kestrel, scan planets and find the Ancient Beacon"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="meter"><span class="label">FUEL</span><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><span id="fuelNum" class="num">100</span></div>
+      <div class="meter"><span class="label">HULL</span><div class="bar"><div id="hullFill" class="fill hull"></div></div><span id="hullNum" class="num">100</span></div>
+      <div class="stat"><span class="label">CREDITS</span><span id="credits" class="num big">0</span></div>
+      <div class="stat"><span class="label">CHARTED</span><span id="charted" class="num big">0 / 10</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="clock" class="num big">12:00</span></div>
+      <button id="muteBtn" type="button" title="Toggle sound (N)">SOUND ON</button>
+    </div>
+
+    <div id="logPanel">
+      <div class="panelTitle">SURVEY LOG</div>
+      <ul id="log"></ul>
+    </div>
+
+    <canvas id="minimap" width="220" height="150" aria-label="Sector map"></canvas>
+
+    <div id="toast" class="hidden"></div>
+    <div id="hint">WASD / arrows — thrust &nbsp;·&nbsp; click — set course &nbsp;·&nbsp; E — scan &nbsp;·&nbsp; Space — brake &nbsp;·&nbsp; P — pause</div>
+  </div>
+
+  <div id="screen" class="overlay"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

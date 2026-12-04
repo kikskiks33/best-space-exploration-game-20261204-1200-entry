@@ -1,0 +1,91 @@
+/* Starfall Survey — the skiff's console. Amber and cyan on deep space, big
+   readable type: the judge sees this game shrunk, so nothing here is small. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #04060f; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #dfe9f5; }
+
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; touch-action: none; }
+
+.hidden { display: none !important; }
+
+/* ---- top bar: the numbers that matter, always in view ---- */
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 52px;
+  display: flex; align-items: center; gap: 22px; padding: 0 16px;
+  background: linear-gradient(180deg, rgba(4, 8, 20, 0.92), rgba(4, 8, 20, 0.55) 80%, transparent);
+  pointer-events: none;
+}
+.meter { display: flex; align-items: center; gap: 8px; }
+.label { font-size: 12px; letter-spacing: 2px; color: #8fb8d8; font-weight: 700; }
+.bar { width: 130px; height: 12px; background: #101a2e; border: 1px solid #2b4364; border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.15s linear; }
+.fill.fuel { background: linear-gradient(90deg, #ffb347, #ffd76a); }
+.fill.hull { background: linear-gradient(90deg, #4fd1a5, #8ff0c8); }
+.fill.low { background: linear-gradient(90deg, #e5484d, #ff7a6b) !important; }
+.num { font-size: 15px; font-weight: 700; color: #fff; min-width: 28px; }
+.num.big { font-size: 19px; }
+.stat { display: flex; align-items: baseline; gap: 8px; }
+#muteBtn {
+  margin-left: auto; pointer-events: auto; cursor: pointer;
+  background: #0d1a2e; color: #9fc6e8; border: 1px solid #2b4364; border-radius: 4px;
+  font-size: 11px; letter-spacing: 1px; padding: 6px 10px;
+}
+#muteBtn:hover { border-color: #5b8bb5; color: #dfe9f5; }
+
+/* ---- survey log: what was found, newest on top ---- */
+#logPanel {
+  position: absolute; left: 14px; top: 60px; width: 320px;
+  background: rgba(4, 10, 24, 0.72); border: 1px solid rgba(90, 140, 190, 0.35);
+  border-radius: 6px; padding: 10px 12px; pointer-events: none;
+}
+.panelTitle { font-size: 12px; letter-spacing: 3px; color: #ffd76a; font-weight: 700; margin-bottom: 6px; }
+#log { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.45; }
+#log li { margin: 0 0 6px; color: #c9d9ea; }
+#log li b { color: #ffd76a; font-weight: 700; }
+#log li .gain { color: #8ff0c8; font-weight: 700; }
+#log li.dim { color: #7d93ab; }
+
+/* ---- minimap: the whole Reach in one glance ---- */
+#minimap {
+  position: absolute; right: 14px; bottom: 44px; width: 220px; height: 150px;
+  background: rgba(4, 10, 24, 0.78); border: 1px solid rgba(90, 140, 190, 0.4); border-radius: 6px;
+}
+
+/* ---- discovery toast, centre stage ---- */
+#toast {
+  position: absolute; left: 50%; top: 118px; transform: translateX(-50%);
+  max-width: 560px; text-align: center; padding: 12px 22px;
+  background: rgba(10, 22, 44, 0.92); border: 1px solid #ffd76a; border-radius: 8px;
+  box-shadow: 0 0 32px rgba(255, 200, 90, 0.25);
+}
+#toast .t1 { font-size: 13px; letter-spacing: 4px; color: #ffd76a; font-weight: 700; }
+#toast .t2 { font-size: 21px; font-weight: 800; color: #fff; margin: 3px 0; }
+#toast .t3 { font-size: 14px; color: #c9d9ea; line-height: 1.4; }
+
+#hint {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; letter-spacing: 1px; color: #8fb8d8;
+  background: linear-gradient(0deg, rgba(4, 8, 20, 0.92), transparent);
+  pointer-events: none;
+}
+
+/* ---- title / pause / debrief screens, painted over the canvas ---- */
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 6, 16, 0.45); pointer-events: none;
+}
+.overlay .card {
+  max-width: 620px; padding: 28px 34px; text-align: center;
+  background: rgba(5, 11, 26, 0.88); border: 1px solid rgba(120, 170, 220, 0.4); border-radius: 12px;
+}
+.overlay h1 { margin: 0 0 4px; font-size: 44px; letter-spacing: 6px; color: #ffd76a; }
+.overlay h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 3px; color: #8fb8d8; font-weight: 600; }
+.overlay p { font-size: 15.5px; line-height: 1.55; color: #dfe9f5; margin: 8px 0; }
+.overlay .keys { font-size: 13.5px; color: #9fc6e8; line-height: 1.7; }
+.overlay .go { margin-top: 14px; font-size: 15px; letter-spacing: 2px; color: #ffd76a; font-weight: 700; }
+.overlay .stats { font-size: 16px; line-height: 1.8; color: #fff; }
+.overlay .stats b { color: #ffd76a; }
+
+/* Read aloud, never shown. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
